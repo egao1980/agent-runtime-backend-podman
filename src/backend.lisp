@@ -28,12 +28,10 @@
   (typep object 'podman-runtime-backend))
 
 (defun %unique-temp-root ()
-  (loop
-    (let ((path (merge-pathnames
-                 (format nil "podman-runtime-~a/" (random (expt 36 8)))
-                 (uiop:ensure-directory-pathname (uiop:temporary-directory)))))
-      (unless (probe-file path)
-        (return (uiop:ensure-directory-pathname path))))))
+  "A new directory under the system temp dir (cl-stack-pathlib picks the name)."
+  (uiop:ensure-directory-pathname
+   (pathlib:path-pathname
+    (pathlib:make-temp-directory :prefix "podman-runtime-"))))
 
 (defun make-podman-runtime-backend (&key root default-image invoke-fn
                                       secret-store journal)
@@ -261,16 +259,20 @@
 (defun podman-runtime-assert-egress (backend spec host port)
   (podman:assert-egress-allowed (%compute-spec backend spec) host port))
 
+(defun %process-backend ()
+  "The bound PROCESS-PROTOCOL:*PROCESS-BACKEND*, else a PROCESS-BACKEND-UIOP one."
+  (or proc:*process-backend*
+      (process-backend-uiop:make-uiop-process-backend)))
+
 (defun %invoke (backend argv)
+  "Run ARGV → (values exit-code stdout stderr). INVOKE-FN when set, else
+PROCESS-PROTOCOL:RUN; output is decoded as UTF-8."
   (let ((fn (podman-runtime-invoke-fn backend)))
     (if fn
         (funcall fn argv)
-        (multiple-value-bind (out err code)
-            (uiop:run-program argv
-                              :ignore-error-status t
-                              :output '(:string :stripped nil)
-                              :error-output '(:string :stripped nil))
-          (values (or code 0) (or out "") (or err ""))))))
+        (proc:run argv :backend (%process-backend)
+                       :output :string
+                       :error-output :string))))
 
 (defun %journal (backend task from to &key secret-refs)
   (let ((journal (podman-runtime-journal backend)))

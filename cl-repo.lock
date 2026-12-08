@@ -1,0 +1,69 @@
+;;; cl-repo.lock -- auto-generated, do not edit
+((:system "agent-runtime-protocol" :version "0.1.0" :index-digest
+  "sha256:38518c6692d4c775e8f6d089a36b9330277ad73ca3a4c87019718271ef2ecf99"
+  :registry "https://ghcr.io" :source-digest
+  "sha256:78bdb09d848b9f7190ed49c955085fa31b3e0264ddb8cc0bc4ae898ff94b633a")
+ (:system "alexandria" :version "1.0.1" :index-digest
+  "sha256:bf8a088cb72d10749fba2ad60f9896e47b2e7dd93a2bd590ff02bf214d04ed09"
+  :registry "https://ghcr.io")
+ (:system "babel" :version "0.5.0" :index-digest
+  "sha256:d983791b1f2b1116fc23e003dede3beb0df1546bdf3872d35153be2d1e47e013"
+  :registry "https://ghcr.io")
+ (:system "bordeaux-threads" :version "0.9.4" :index-digest
+  "sha256:d8a0e4c91b78100a7b11595c2b954ab34c0ed2650686bedf5ee3b6b6fcb446f3"
+  :registry "https://ghcr.io")
+ (:system "chipz" :version "0.8.3" :index-digest
+  "sha256:018a591a926b62416d0ff32b30c7695f6d58dd104109b1ee526c3957ae06d887"
+  :registry "https://ghcr.io")
+ (:system "cl-ppcre" :version "2.1.2" :index-digest
+  "sha256:87838d0bb421286e3e8797b5068f45750d1ff9c529af2758b5349731ea55ccdb"
+  :registry "https://ghcr.io")
+ (:system "cl-stack-pathlib" :version "0.10.3" :index-digest
+  "sha256:646e86aaa3eafaaec828fbc614579af9e5619c159c47e28ac6274b954f4da3f8"
+  :registry "https://ghcr.io")
+ (:system "compression-backend-chipz" :version "0.4.0" :index-digest
+  "sha256:801f7c5a4390d4f7ca1a7433a01a0665e63e6f7e4b00e1aadd8786335d852069"
+  :registry "https://ghcr.io")
+ (:system "compression-protocol" :version "0.8.0" :index-digest
+  "sha256:662377f6d10e51f67ca3383c215973d633d61615f014c6b42bc5c8741f5c8075"
+  :registry "https://ghcr.io")
+ (:system "compute-backend-podman" :version "0.3.0" :index-digest
+  "sha256:be5d871be6c3de841f6d4818e95e459b27c662dc20912ae5cdba28cc6ed2410b"
+  :registry "https://ghcr.io")
+ (:system "compute-protocol" :version "0.5.0" :index-digest
+  "sha256:694cad4854b98d1e0cdd9e4b7d994bf72194b1c2c155fd9d6895a8ac2f1b1f28"
+  :registry "https://ghcr.io")
+ (:system "dissect" :version "1.0.0" :index-digest
+  "sha256:ad260c48c9d7e7551f83c25d859ac1ad1c708e24c11ef727ddc675658f1b1d2c"
+  :registry "https://ghcr.io")
+ (:system "encoding-protocol" :version "0.7.0" :index-digest
+  "sha256:70db1a8a3ee467aa0857cdfd150227bc901a6fb4376f21aa8bf0eb31bb3010c0"
+  :registry "https://ghcr.io")
+ (:system "process-backend-uiop" :version "0.3.5" :index-digest
+  "sha256:b468115892dd4668cd5ad109a8407bdb9a26f8da434aa37e2fc16d33fca1e45d"
+  :registry "https://ghcr.io")
+ (:system "process-protocol" :version "0.4.2" :index-digest
+  "sha256:6f2f768cf8272d671ca3ce52b98f55ff28d6b406cebed4a89c4e6b63a06f2a08"
+  :registry "https://ghcr.io")
+ (:system "rove" :version "0.13.3" :index-digest
+  "sha256:0091f1a087230a6e0b7f916c4a6305b4d601ed5ac44029f2b92a3eaed7a5b51e"
+  :registry "https://ghcr.io")
+ (:system "salza2" :version "2.1" :index-digest
+  "sha256:fd2ad51e3ead3b3e0e886a288659776eca7e8281bd66f36d6aff753df44827c9"
+  :registry "https://ghcr.io")
+ (:system "secrets-protocol" :version "0.1.3" :index-digest
+  "sha256:b1becd1890f5f49748df161403e5f83f3c8c89488168ddec6dd966d0178ba69a"
+  :registry "https://ghcr.io")
+ (:system "task-protocol" :version "0.4.0" :index-digest
+  "sha256:d662eb775e9bfbcb431cf1af31ea31422c718e2a2798b445a8670115a4edde91"
+  :registry "https://ghcr.io")
+ (:system "trivial-features" :version "1.0" :index-digest
+  "sha256:065c5a762d8346b68c55d522577d611f5e084f8d0638e3217be822951a18009b"
+  :registry "https://ghcr.io")
+ (:system "trivial-gray-streams" :version "2.1" :index-digest
+  "sha256:3e24b9712a66f2325b95c553d2da0e975a3646751bb061076e1b3248e22a3534"
+  :registry "https://ghcr.io"))
+;;; the project files this lock was resolved from
+(:inputs
+ (("agent-runtime-backend-podman.asd"
+   "sha256:a30fb237c4da995cb9e8673a3ddbb9344c3207204c83af94d113dc4a2a9299a7")))

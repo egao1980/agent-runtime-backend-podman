@@ -4,7 +4,9 @@
                     (#:compute #:compute-protocol)
                     (#:podman #:compute-backend-podman)
                     (#:sec #:secrets-protocol)
-                    (#:task #:task-protocol))
+                    (#:task #:task-protocol)
+                    (#:proc #:process-protocol)
+                    (#:pathlib #:cl-stack-pathlib))
   (:export #:podman-runtime-backend
            #:podman-runtime-backend-p
            #:make-podman-runtime-backend
