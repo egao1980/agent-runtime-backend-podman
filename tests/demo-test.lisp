@@ -7,7 +7,7 @@
 
 (deftest lifecycle-demo-runs
   (if (not (agent-runtime-backend-podman/demo:podman-present-p))
-      (skip "podman")
+      (skip "podman unreachable (`podman info` failed: not on PATH or machine stopped)")
       (let ((status (agent-runtime-backend-podman/demo:run (make-broadcast-stream))))
         (ok (agent-runtime-protocol:runtime-status-p status))
         (ok (eq :running (agent-runtime-protocol:runtime-status-phase status))))))

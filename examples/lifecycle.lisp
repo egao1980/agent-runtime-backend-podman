@@ -18,15 +18,16 @@
 (defvar *image* "docker.io/library/ubuntu:24.04")
 
 (defun podman-present-p ()
-  (let ((path (uiop:getenv "PATH")))
-    (when path
-      (some (lambda (dir)
-              (let ((bin (merge-pathnames
-                          "podman"
-                          (uiop:ensure-directory-pathname dir))))
-                (and (probe-file bin)
-                     (not (uiop:directory-pathname-p bin)))))
-            (uiop:split-string path :separator ":")))))
+  "T when `podman info` succeeds: podman is on PATH and its machine or
+service answers. A podman whose machine is stopped is not usable."
+  (handler-case
+      (eql 0 (process-protocol:run
+              '("podman" "info")
+              :backend (or process-protocol:*process-backend*
+                           (process-backend-uiop:make-uiop-process-backend))
+              :output nil :error-output nil
+              :timeout 30))
+    (process-protocol:process-error () nil)))
 
 (defun %demo-root ()
   (uiop:ensure-directory-pathname
@@ -137,7 +138,7 @@ Podman still consults ~/.docker credHelpers for a local image."
 
 (defun run (&optional (stream *standard-output*))
   (unless (podman-present-p)
-    (error "podman is not on PATH"))
+    (error "podman is not reachable (`podman info` failed)"))
   (let ((root (%demo-root))
         (id (%task-id))
         (backend nil))

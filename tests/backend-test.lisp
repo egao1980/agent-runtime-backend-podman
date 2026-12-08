@@ -100,3 +100,39 @@
     (agent-runtime-protocol:apply-task backend (%spec :name "nodebug"))
     (ok (signals (agent-runtime-protocol:exec-in-task backend "nodebug" '("ls"))
                  'agent-runtime-protocol:runtime-denied))))
+
+;;; #2: without INVOKE-FN, podman runs through process-protocol (the bound
+;;; *PROCESS-BACKEND*), output decoded as strings.
+
+(defclass %recording-process-backend (process-protocol:process-backend)
+  ((calls :initform nil :accessor %calls)))
+
+(defmethod process-protocol:backend-run ((backend %recording-process-backend) command
+                                         &rest keys &key &allow-other-keys)
+  (push (cons command keys) (%calls backend))
+  (values 0 (format nil "cid-1~%") ""))
+
+(deftest invoke-goes-through-process-protocol
+  (let* ((proc (make-instance '%recording-process-backend))
+         (process-protocol:*process-backend* proc)
+         (backend (agent-runtime-backend-podman:make-podman-runtime-backend))
+         (status (agent-runtime-protocol:apply-task backend (%spec :name "pp"))))
+    (ok (eq :running (agent-runtime-protocol:runtime-status-phase status)))
+    (let ((call (first (%calls proc))))
+      (ok (equal '("podman" "run" "-d") (subseq (car call) 0 3)))
+      (ok (eq :string (getf (cdr call) :output)))
+      (ok (eq :string (getf (cdr call) :error-output))))))
+
+(deftest temp-roots-differ-under-same-random-state
+  (let* ((state (make-random-state nil))
+         (a (let ((*random-state* (make-random-state state)))
+              (agent-runtime-backend-podman:podman-runtime-root
+               (agent-runtime-backend-podman:make-podman-runtime-backend))))
+         (b (let ((*random-state* (make-random-state state)))
+              (agent-runtime-backend-podman:podman-runtime-root
+               (agent-runtime-backend-podman:make-podman-runtime-backend)))))
+    (ok (uiop:directory-exists-p a))
+    (ok (uiop:directory-exists-p b))
+    (ng (equal a b))
+    (uiop:delete-empty-directory a)
+    (uiop:delete-empty-directory b)))

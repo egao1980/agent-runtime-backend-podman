@@ -1,10 +1,13 @@
 (defsystem "agent-runtime-backend-podman"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "Podman backend for agent-runtime-protocol (long-lived fenced tasks, no CRIU)"
   :author "egao1980"
   :license "MIT"
   :depends-on ("agent-runtime-protocol" "compute-protocol" "compute-backend-podman"
-               "secrets-protocol/store" "task-protocol")
+               "secrets-protocol/store" "task-protocol"
+               (:version "process-protocol" "0.4.2")
+               (:version "process-backend-uiop" "0.3.5")
+               (:version "cl-stack-pathlib" "0.10.3"))
   :serial t
   :pathname "src"
   :components ((:file "package")
@@ -12,7 +15,7 @@
   :in-order-to ((test-op (test-op "agent-runtime-backend-podman/tests"))))
 
 (defsystem "agent-runtime-backend-podman/tests"
-  :depends-on ("agent-runtime-backend-podman" "rove")
+  :depends-on ("agent-runtime-backend-podman" (:version "process-protocol" "0.4.2") "rove")
   :pathname "tests"
   :serial t
   :components ((:file "package")
