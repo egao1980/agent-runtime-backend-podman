@@ -1,7 +1,7 @@
 (defsystem "agent-runtime-backend-podman"
   :version "0.1.1"
   :description "Podman backend for agent-runtime-protocol (long-lived fenced tasks, no CRIU)"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("agent-runtime-protocol" "compute-protocol" "compute-backend-podman"
                "secrets-protocol/store" "task-protocol"
