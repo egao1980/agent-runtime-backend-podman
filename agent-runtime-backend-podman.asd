@@ -15,7 +15,7 @@
   :in-order-to ((test-op (test-op "agent-runtime-backend-podman/tests"))))
 
 (defsystem "agent-runtime-backend-podman/tests"
-  :depends-on ("agent-runtime-backend-podman" (:version "process-protocol" "0.4.2") "rove")
+  :depends-on ("agent-runtime-backend-podman" (:version "process-protocol" "0.4.2") (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
